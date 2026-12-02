@@ -48,7 +48,7 @@ while True:
     print(f"Assistant: {assistant_reply}")
 
     messages.append({
-        "role": "assistant: ",
+        "role": "assistant",
         "content": assistant_reply
     })
 
