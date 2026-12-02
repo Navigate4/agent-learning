@@ -29,15 +29,36 @@ messages = [
 
 while True:
     user_input=input("User: ")
-    
+
+    if user_input.strip().lower()=="exit":
+        print("Assistant: 再见！")
+        break
+
+    messages.append({
+        "role": "user",
+        "content": user_input
+    })
+
+    response=client.chat.completions.create(
+        model=model,
+        messages=messages
+    )
+
+    assistant_reply=response.choices[0].message.content
+    print(f"Assistant: {assistant_reply}")
+
+    messages.append({
+        "role": "Assistant: ",
+        "content": assistant_reply
+    })
 
 
-# 4. 请求模型
-response = client.chat.completions.create(
-    model=model,
-    messages=messages
-)
+# # 4. 请求模型
+# response = client.chat.completions.create(
+#     model=model,
+#     messages=messages
+# )
 
-# 5. 获取模型回答
-answer = response.choices[0].message.content
-print(answer)
+# # 5. 获取模型回答
+# answer = response.choices[0].message.content
+# print(answer)
