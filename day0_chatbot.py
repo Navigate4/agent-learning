@@ -51,14 +51,3 @@ while True:
         "role": "assistant",
         "content": assistant_reply
     })
-
-
-# # 4. 请求模型
-# response = client.chat.completions.create(
-#     model=model,
-#     messages=messages
-# )
-
-# # 5. 获取模型回答
-# answer = response.choices[0].message.content
-# print(answer)
